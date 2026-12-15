@@ -1,4 +1,4 @@
-FROM ghcr.io/stefan-hoeck/idris2-pack:nightly-261214 as pack
+FROM ghcr.io/idris-community/idris2-pack:nightly-261214 
 
 WORKDIR /app
 
