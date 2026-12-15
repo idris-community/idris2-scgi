@@ -1,0 +1,13 @@
+services:
+  proxy:
+    image: nginx:stable-alpine3.24
+    ports:
+      - 8000:80
+    volumes:
+      - ./nginx:/etc/nginx
+    depends_on:
+      - scgi-example
+  scgi-example:
+    build: .
+    ports:
+      - 4000:4000
