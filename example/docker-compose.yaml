@@ -1,3 +1,4 @@
+---
 services:
   proxy:
     image: nginx:stable-alpine3.24

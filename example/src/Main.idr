@@ -14,7 +14,8 @@ import User
 
 0 MyServer : Endpoints
 MyServer =
-  [ [SCGI ["inc", Capture Nat], Get [Text] String]
+  [ [SCGI ["health"], Get [] ()]
+  , [SCGI ["inc", Capture Nat], Get [Text] String]
   , [SCGI ["add", Capture Nat], Get [Text] String]
   , [SCGI ["sum", Capture (List Nat)], Get [Text] String]
   , [SCGI ["hello", Capture String], Get [Text] String]
@@ -29,6 +30,9 @@ parameters {auto log : HTTPLogger}
            (tot      : IORef Nat)
            (users    : IORef (SnocList User))
            (bks      : IORef (IDMap Book))
+
+  health : Handler ()
+  health = pure ()
 
   inc : Nat -> Handler String
   inc x = pure "New number: \{show $ x+1}\n"
@@ -60,7 +64,8 @@ parameters {auto log : HTTPLogger}
   server : Request -> Handler Response
   server =
     serveAll MyServer $ 
-      [ inc
+      [ health
+      , inc
       , add
       , sum
       , hello
